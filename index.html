@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#efe9dd">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./apple-touch-icon-180.png" sizes="180x180">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./src/style.css">
+  <title>Bubbler Wine | Diario di cantina</title>
+</head>
+<body>
+  <header><strong>Bubbler Wine</strong><span id="offline" role="status">Verifica uso offline…</span></header>
+  <aside id="update" hidden role="status"><b>È disponibile una nuova versione di Bubbler.</b>
+    <p id="reason"></p><div class="row"><button id="now">Aggiorna ora</button><button id="later">Più tardi</button></div>
+  </aside>
+  <p id="notice" role="status"></p>
+  <p id="error" role="alert"></p>
+  <main>Controllo dell’archivio locale…</main>
+  <footer>
+    <strong>Anteprima. Usa solo dati sintetici.</strong>
+    <p><a href="./SOURCE_ARCHIVE" download>Codice sorgente</a> ·
+    <a href="./LICENSE">GNU AGPL v3</a> · <a href="./NOTICE.txt">Avvisi</a></p>
+    <details>
+      <summary>Installa Bubbler e usalo offline</summary>
+      <p>Apri questa pagina con la rete attiva. Se il browser offre l’installazione, sceglila dal menu o dalla barra degli indirizzi. Su iPhone apri in Safari e cerca “Aggiungi alla schermata Home” nel menu di condivisione.</p>
+      <p>Apri Bubbler dall’icona mentre sei online. Attendi che in alto compaia “Pronta offline”, poi chiudi e riapri senza rete. Prima di inserire dati controlla quale archivio vedi. Se è vuoto, puoi trasferire la copia JSON dal browser di partenza.</p>
+    </details>
+    <details>
+      <summary>Privacy e dati sul dispositivo</summary>
+      <p>Bubbler conserva lotti, misure e note nel profilo del browser per questo sito. Elabora anche le copie importate sul dispositivo, senza inviare il diario, raccogliere statistiche o sincronizzare i dati.</p>
+      <p>All’apertura e al ritorno della rete il browser può chiedere al sito i file dell’app e gli aggiornamenti. Il gestore del sito può registrare dati tecnici come indirizzo IP, orario e file richiesto.</p>
+      <p>Chi usa lo stesso profilo può accedere al diario. Bubbler non cifra l’archivio né i file esportati. Custodisci le copie in un luogo protetto.</p>
+      <p>La cache offline non è un backup. In navigazione privata o cancellando i dati del sito puoi perdere il diario. Se cambi dominio, profilo o dispositivo, porta con te una copia JSON aggiornata.</p>
+    </details>
+  </footer>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "bubbler-wine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "check": "tsc --noEmit",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "6.2.4",
+    "typescript": "5.9.3",
+    "vite": "8.4.4",
+    "vitest": "4.1.11"
+  },
+  "license": "AGPL-3.0-only"
+}

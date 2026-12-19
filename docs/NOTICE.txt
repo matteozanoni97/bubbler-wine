@@ -1,0 +1,7 @@
+Bubbler Wine - Copyright 2026 Matteo Zanoni
+SPDX-License-Identifier: AGPL-3.0-only
+GNU Affero General Public License, versione 3 soltanto. Senza garanzia.
+Testo completo in LICENSE. Icone geometriche incluse nella stessa licenza.
+Componenti distribuiti con licenza MIT, con avvisi nella build statica
+fflate 0.8.2 (fflate-LICENSE.txt)
+Zod 4.6.7 (zod-LICENSE.txt)

@@ -1,0 +1,46 @@
+:root {
+  font: 100%/1.5 'IBM Plex Sans', system-ui, sans-serif;
+  color: #14110d;
+  background: #efe9dd;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #5a5142 #efe9dd;
+}
+* {box-sizing:border-box}
+body {max-width: 56rem; margin:auto; padding: 0 clamp(1rem, 4vw, 3rem); overflow-wrap:anywhere}
+header, .row, article {display:flex; align-items:center; flex-wrap:wrap; gap:.75rem}
+header, article {justify-content:space-between; padding:1rem 0; border-bottom:1px solid #d8cdb6}
+header {border-color:#14110d}
+header strong, h1, h2 {font-family:'Bricolage Grotesque',system-ui,sans-serif; line-height:1.15; letter-spacing:-.03em}
+header strong {font-size:1.5rem}
+h1 {font-size:clamp(2rem,6vw,3rem); margin:1.25rem 0}
+h2 {margin:2rem 0 .75rem; font-size:1.4rem}
+p {max-width:68ch}
+p:empty {display:none}
+footer, small, header span {font-size:.9rem; color:#5a5142}
+footer {padding:2rem 0}
+#notice, #offline.ready {color:#226045}
+#error {color:#972116; font-weight:bold}
+form, aside {padding:1rem; background:#f6f2e9; margin:1rem 0}
+aside {border-left:4px solid #1e5a6e}
+.fields {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; margin-bottom:1rem}
+label {display:block; font-weight:600; min-width:0}
+input, textarea, select, button, summary {font:inherit; border:1px solid #5a5142; border-radius:.35rem; padding:.65rem .85rem; min-height:46px; max-width:100%}
+input, textarea, select {width:100%; display:block; background:white; caret-color:#164656; margin-top:.3rem; color:inherit}
+input[type=checkbox] {display:inline; width:1.4rem; height:1.4rem; min-height:0; vertical-align:middle}
+summary, button {cursor:pointer; font-weight:600; color:#164656; background:transparent}
+summary {border:0; padding-inline:0}
+details {margin-top:1rem; border-top:1px solid #d8cdb6}
+.primary {background:#164656; color:white; border-color:#164656}
+button:hover {background:#dce7ea; color:#14110d}
+:focus-visible {outline:3px solid #1e5a6e; outline-offset:3px}
+::selection {background:#f8dad3; color:#14110d}
+article div {flex:1 1 13rem; min-width:0}
+article small {display:block}
+figure {margin:1rem auto; max-width:32rem}
+figcaption {font-weight:600; margin-bottom:.5rem}
+figure svg {display:block; width:100%; font-size:12px; fill:#14110d}
+.axis path {stroke:#b8ad96}
+.series {fill:none; stroke:#164656; stroke-width:2}
+figure circle {fill:#164656}
+textarea {resize:vertical}
+.note {white-space:pre-wrap; overflow-wrap:anywhere}
