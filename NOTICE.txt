@@ -1,7 +1,7 @@
 Bubbler Wine - Copyright 2026 Matteo Zanoni
 SPDX-License-Identifier: AGPL-3.0-only
 GNU Affero General Public License, versione 3 soltanto. Senza garanzia.
-Testo completo in LICENSE. Icone geometriche incluse nella stessa licenza.
-Componenti distribuiti con licenza MIT, con avvisi nella build statica
-fflate 0.8.2 (fflate-LICENSE.txt)
-Zod 4.6.7 (zod-LICENSE.txt)
+Testo completo in LICENSE. Logo e icone Bubbler inclusi.
+I caratteri Bricolage Grotesque, IBM Plex Sans e IBM Plex Mono sono
+distribuiti con licenza SIL OFL nei rispettivi file *-OFL.txt.
+Avvisi delle dipendenze JavaScript in THIRD-PARTY.txt nella build statica.

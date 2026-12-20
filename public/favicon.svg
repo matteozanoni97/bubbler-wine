@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Bubbler">
+  <title>Bubbler — favicon</title>
+  <rect width="120" height="120" rx="24" fill="#F0402C"></rect>
+  <g transform="translate(21.8,20.1) scale(0.636)">
+    <path d="M76 116 C76 99 44 99 44 80 C44 61 76 61 76 42" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"></path>
+    <circle cx="68" cy="14" r="12.5" fill="#FFFFFF"></circle>
+  </g>
+</svg>

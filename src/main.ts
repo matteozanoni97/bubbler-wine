@@ -2,8 +2,11 @@ import {resume,updates} from './update'
 import {methods,methodOf,actionLabels} from './labels'
 import {lotFile} from './tables'
 import { compareTime } from './time'
-import {chart} from './chart'
-import {emptyArchive, encode, inspectBackup, type Archive, type Batch} from './archive'
+import {createElement} from 'react'
+import {createRoot, type Root} from 'react-dom/client'
+import {flushSync} from 'react-dom'
+import {Workspace} from './ui/Workspace'
+import {batchSchema, emptyArchive, encode, inspectBackup, type Archive, type Batch} from './archive'
 import {load, migrate, openCellar, recovery, save} from './storage'
 import {diagnose} from './diagnostics'
 import {copy} from './messages'
@@ -24,6 +27,9 @@ let current: number | undefined
 let pending: Awaited<ReturnType<typeof inspectBackup>> | undefined
 const dirty = new Set<HTMLFormElement>()
 let busy = false
+let creating = false
+let root: Root | undefined
+let generation = 0
 let hasRecovery = false
 let lastExport = ''
 
@@ -57,6 +63,13 @@ async function start(useDemo:boolean,selected?:number,compatible=false) {
   const connection = await openCellar(useDemo?'bubbler-example':'bubbler-wine')
   try {
     const state = await load(connection)
+    const reset = () => {
+      api.yearFilter = 'all'
+      root?.unmount()
+      root = undefined
+      creating = false
+      dirty.clear()
+    }
     if (state.legacy && !compatible) {
       db?.close()
       db = connection
@@ -65,6 +78,7 @@ async function start(useDemo:boolean,selected?:number,compatible=false) {
       current = selected
       dirty.clear()
       pending = undefined
+      reset()
       main.innerHTML = `<h1>Aggiorna il formato dell’archivio${demo?' di esempio':''}</h1>
         <p>Prima di continuare scarica e verifica una copia. Custodiscila perché contiene informazioni della cantina.
         Durante l’aggiornamento conserveremo anche una copia su questo dispositivo.</p>
@@ -87,6 +101,7 @@ async function start(useDemo:boolean,selected?:number,compatible=false) {
       if (db || useDemo || !state.archive.batches.length) throw error
       db = connection
       snapshot = state
+      reset()
       main.innerHTML = `<h1>Inserimento disabilitato</h1>
         <p>Archivio locale non disponibile in scrittura. Controlla spazio e permessi del browser.
         Prima di cancellare dati, scarica e verifica una copia. Il file contiene informazioni della cantina.</p>
@@ -97,6 +112,7 @@ async function start(useDemo:boolean,selected?:number,compatible=false) {
       state.archive = example()
       state.revision = await save(connection,state)
     }
+    reset()
     hasRecovery = !useDemo && !!await recovery(connection).catch(()=>undefined)
     db?.close()
     db = connection
@@ -116,8 +132,9 @@ async function start(useDemo:boolean,selected?:number,compatible=false) {
 async function commit(archive:Archive, selected=current) {
   const revision = await save(db,{...snapshot,archive})
   snapshot = {...snapshot,archive,revision}
-  current = selected
+  current = archive.batches.some(b=>b.id===selected) ? selected : undefined
   pending = undefined
+  creating = false
   render('Salvato su questo dispositivo.')
 }
 
@@ -215,26 +232,10 @@ function identity(b?:Batch) {
     <label>Vitigno<input name="grape" maxlength="16000" value="${escapeText(b?.grape_variety ?? '')}"></label>`
 }
 
-function diary(b:Batch) {
-  const editable = !b.closed && b.sugar_unit==='babo'
-  const events = [
-    ...b.measurements.map(r=>({time:r.measured_at,html:`<div><small>${showDate(r.measured_at)}</small>
-      <b>${r.sugar_value} ${b.sugar_unit==='babo'?'°Babo':'°Bx'}</b> · Massa ${r.temperature_mass ?? 'n.d.'} °C
-      ${r.temperature_cap!=null?' · Cappello '+r.temperature_cap+' °C':''}
-      ${r.alcohol_abv != null ? ' · Alcol '+r.alcohol_abv+' % vol' : ''}
-      ${r.residual_sugar != null ? ' · Residui '+r.residual_sugar+' g/L' : ''}
-      ${r.volatile_acidity != null ? ' · Volatile '+r.volatile_acidity+' g/L' : ''}
-      <br>${methods[methodOf(r)]} · ${r.measured_after_homogenization?'Dopo omogeneizzazione':'Omogeneizzazione da confermare'}
-      <br><span class="note">${escapeText(r.sensory_notes)}</span></div>
-      ${editable?`<button data-edit="${r.id}">Correggi</button>`:''}`})),
-    ...b.interventions.map(i=>({time:i.occurred_at,html:`<div><small>${showDate(i.occurred_at)} · Intervento</small><span class="note">${escapeText(i.description)}</span></div>
-      ${editable?`<button data-intervention="${i.id}">Correggi intervento</button>`:''}`}))
-  ].sort((a,b)=>compareTime(b.time,a.time))
-  return `<button data-action="list">Tutti i lotti</button>
-    <h1>${escapeText(b.lot_code)}</h1>
-    <div class="row">${b.vintage} · ${b.closed?'Chiuso':'Aperto'}
+function tools(b:Batch) {
+  return `<div id="correction"></div>
+    <div class="row">${b.closed?'Chiuso':'Aperto'}
     <button data-action="toggle">${b.closed?'Riapri':'Chiudi'} lotto</button></div>
-    <p>${[b.wine_name,b.grape_variety,b.tank_code && 'Vasca '+b.tank_code].filter(Boolean).map(escapeText).join(' · ')}</p>
     ${b.closed?'':`<details><summary>Modifica anagrafica</summary><form id="identity">
       <div class="fields">${identity(b)}</div><button>Salva anagrafica</button></form></details>`}
     ${assessment(b)}
@@ -242,36 +243,7 @@ function diary(b:Batch) {
       ${[...b.diagnoses].reverse().sort((a,b)=>compareTime(b.generated_at,a.generated_at)).map(d=>
         `<details><summary>${showDate(d.generated_at)}</summary>${observation(d,true,d.method_uncertain ?? true)}</details>`).join('')}
     </details>` : ''}
-    <details><summary>Esporta lotto</summary>
-      <p>Solo dati salvati. Il CSV contiene le misure. Il file Excel include anche anagrafica e interventi. Controlla nomi e note prima di condividerli. Per il ripristino salva l’archivio JSON dal diario di cantina.</p>
-      <div class="row"><button data-action="csv">Scarica CSV</button><button data-action="xlsx">Scarica XLSX</button></div>
-    </details>
-    ${chart(b)}
-    ${editable?`<h2 id="editor">Nuova misura</h2>${readingForm(b)}
-    ${interventionForm()}`:''}
-    <h2 id="events" tabindex="-1">Diario</h2>${events.map(e=>'<article>'+e.html+'</article>').join('')}`
-}
-
-function home(a:Archive) {
-  return `<h1>${demo?'Archivio di esempio':'Diario di cantina'}</h1>
-    <div class="row"><button data-action="switch">${demo?'Torna al diario':'Apri esempio separato'}</button>
-    ${demo?'<button data-action="erase">Cancella esempio</button>':''}</div>
-    <h2>Lotti</h2>
-    ${a.batches.map(b=>`<article><div><b>${escapeText(b.lot_code)}</b><small>${b.vintage} · ${b.closed?'Chiuso':'Aperto'} · Misure ${b.measurements.length}</small></div>
-      <button data-open="${b.id}">Apri lotto</button></article>`).join('') || '<p>Archivio vuoto. Crea un lotto o ripristina una copia.</p>'}
-    <details><summary>Nuovo lotto</summary><form id="new"><div class="fields">
-      ${identity()}
-      <label>Stile<select name="style" required><option value="">Scegli</option><option value="red">Rosso</option><option value="white">Bianco</option>
-      <option value="rose">Rosato</option><option value="macerated">Macerato</option></select></label>
-      <label>Avvio<select name="start"><option value="unknown">Non noto</option><option value="spontaneous">Spontaneo</option>
-      <option value="pied_de_cuve">Pied de cuve</option><option value="commercial_yeast">Lievito commerciale</option>
-      <option value="selected_indigenous_yeast">Lievito indigeno selezionato</option><option value="other">Altro</option></select></label>
-      <label>YAN/APA iniziale (mg N/L)<input name="initialYan" type="number" step="any" min="0" max="1000"></label>
-      <label>Inizio (°Babo)<input name="initial" type="number" min="-5" max="40" step="any" required></label>
-      <label><input type="checkbox" name="cap"> Con cappello</label>
-      <label><input type="checkbox" name="maceration"> Con macerazione</label>
-    </div><button class="primary">Crea lotto</button></form></details>
-    ${demo?'':backup()}`
+`
 }
 
 function backup() {
@@ -285,17 +257,87 @@ function backup() {
     <div id="preview"></div></details>`
 }
 
-function render(message='',focusHeading=true) {
-  dirty.clear()
+function render(message='', reset=true) {
+  if (reset) {
+    dirty.clear()
+    generation++
+  }
   byId('notice').textContent = message
   byId('error').textContent = ''
-  const b = snapshot.archive.batches.find(b=>b.id===current)
-  main.innerHTML = (demo?'<p><b>Dati di esempio separati</b></p>':'') + (snapshot.legacy?'<p>Formato precedente in uso. Riapri la pagina per riprovare l’aggiornamento.</p>':'') + (b?diary(b):home(snapshot.archive))
-  if (!focusHeading) return
-  const heading = main.querySelector('h1')!
-  heading.tabIndex = -1
-  requestAnimationFrame(()=>heading.focus({preventScroll:true}))
-  window.scrollTo(0,0)
+  const batches = snapshot.archive.batches.map(b=>({...b, diagnosis:diagnose(b),
+    measurements:[...b.measurements].sort((a,b)=>compareTime(a.measured_at,b.measured_at))}))
+  if (!batches.some(b=>String(b.vintage)===api.yearFilter)) api.yearFilter = 'all'
+  const selected = batches.find(b=>b.id===current)
+  const archive = demo ? '<button data-action="erase">Cancella esempio</button>' : backup()
+  root ??= createRoot(main)
+  flushSync(()=>root!.render(createElement(Workspace,{
+    api, key:generation, batches, selected:current, demo, creating, archive,
+    tools:selected?tools(selected):''
+  })))
+  if (snapshot.legacy) byId('notice').textContent += ' Formato precedente in uso. Riapri la pagina per riprovare l’aggiornamento.'
+  if (reset) window.scrollTo(0,0)
+}
+
+// Save the complete validated snapshot before acknowledging a React form.
+// Other mounted forms keep their drafts and continue to block updates.
+async function mutate(change:(archive:Archive)=>number, reset=false) {
+  if (busy) throw Error('Salvataggio in corso.')
+  if ([...dirty].some(form=>form.closest('.local')))
+    throw Error('Prima salva o annulla le modifiche aperte nel diario.')
+  byId('notice').textContent = ''
+  busy = main.inert = true
+  try {
+    const archive = structuredClone(snapshot.archive)
+    const selected = change(archive)
+    const revision = await save(db,{...snapshot,archive})
+    snapshot = {...snapshot,archive,revision}
+    current = selected
+    creating = false
+    render('Salvato su questo dispositivo.',reset)
+  } catch (e) {
+    if (e instanceof DOMException && e.name==='QuotaExceededError') throw Error('Spazio esaurito. Salvataggio non riuscito.')
+    if (e instanceof Error && e.message.startsWith('Archivio modificato')) throw e
+    throw Error('Salvataggio non riuscito. Verifica valori, date e spazio disponibile.')
+  } finally { busy = main.inert = false }
+}
+
+function append(id:number,kind:'measurements'|'interventions',payload:unknown) {
+  return mutate(archive=>{
+    const b = archive.batches.find(b=>b.id===id)
+    if (!b || b.closed || b.sugar_unit!=='babo') throw Error()
+    const created_at = now()
+    const event = {id:nextId(b[kind]),batch_id:id,created_at}
+    if (kind==='measurements') b.measurements.push(Object.assign({updated_at:created_at,...event},payload) as Reading)
+    else b.interventions.push(Object.assign(event,payload) as Intervention)
+    b.updated_at = created_at
+    record(b)
+    return id
+  })
+}
+
+export const api = {
+  yearFilter:'all',
+  saved(form:HTMLFormElement) { dirty.delete(form) },
+  cancel() { if (discard()) { creating=false; render() } },
+  createBatch(payload:unknown) {
+    return mutate(archive=>{
+      const id = nextId(archive.batches)
+      const created_at = now()
+      archive.batches.push(batchSchema.parse(Object.assign({id,created_at,updated_at:created_at,closed:false,
+        measurements:[],interventions:[],diagnoses:[]},payload)))
+      return id
+    },true)
+  },
+  addMeasurement:(id:number,data:unknown)=>append(id,'measurements',data),
+  addIntervention:(id:number,data:unknown)=>append(id,'interventions',data),
+  async deleteBatch(b:Batch) {
+    if (!discard() || !confirm('Eliminare definitivamente “'+(b.wine_name || b.lot_code)+'” e tutte le misure, gli interventi e le diagnosi associate? L’azione non può essere annullata.')) return
+    await run(async()=>{
+      const archive = structuredClone(snapshot.archive)
+      archive.batches = archive.batches.filter(item=>item.id!==b.id)
+      await commit(archive)
+    })
+  }
 }
 
 async function run(task:()=>Promise<void>,failure='Salvataggio non riuscito. Controlla i dati e lo spazio disponibile.') {
@@ -315,13 +357,14 @@ async function run(task:()=>Promise<void>,failure='Salvataggio non riuscito. Con
 const discard = () => !dirty.size || confirm('Scartare le modifiche non salvate?')
 main.oninput = e => {
   const form = (e.target as HTMLElement).closest('form')
-  if (form) dirty.add(form)
-  if (e.target instanceof HTMLTextAreaElement && e.target.name==='description')
+  if (form) { dirty.add(form); byId('notice').textContent = '' }
+  if (form?.id==='action' && e.target instanceof HTMLTextAreaElement && e.target.name==='description')
     e.target.setCustomValidity(e.target.value.trim() ? '' : 'Inserisci una descrizione.')
 }
 window.onbeforeunload = e => { if (dirty.size || busy) e.preventDefault() }
 
 main.onsubmit = e => {
+  if (e.defaultPrevented) return
   e.preventDefault()
   const form = e.target as HTMLFormElement
   if ([...dirty].some(other=>other!==form) &&
@@ -335,16 +378,6 @@ main.onsubmit = e => {
     const archive = structuredClone(snapshot.archive)
     const details = () => ({lot_code:field('code').trim(),vintage:+field('year'),
       wine_name:field('wine'),tank_code:field('tank'),grape_variety:field('grape')})
-    if (form.id==='new') {
-      const b = batch(nextId(archive.batches),field('code').trim(),field('style') as Batch['style'],+field('initial'),+field('year'))
-      Object.assign(b,details())
-      b.start_type = field('start') as Batch['start_type']
-      b.initial_yan_apa = field('initialYan') ? +field('initialYan') : null
-      b.has_cap = data.has('cap')
-      b.has_maceration = data.has('maceration')
-      archive.batches.push(b)
-      return commit(archive,b.id)
-    }
     const b = archive.batches.find(b=>b.id===current)!
     if (b.closed) return
     if (form.id==='identity') {
@@ -420,9 +453,11 @@ main.onclick = e => {
   const button = (e.target as HTMLElement).closest('button')
   if (!button || button.form && button.type==='submit') return
   const {open,edit,intervention,action} = button.dataset
+  if (!open && !action && !edit && !intervention) return
   if (action==='migrate' || action==='compatible') {
     void run(async()=>{
-      if (action==='migrate') await migrate(db,snapshot)
+      if (!open && !action && !edit && !intervention) return
+  if (action==='migrate') await migrate(db,snapshot)
       await start(demo,current,action==='compatible')
     },'Apertura non riuscita. Ricarica la pagina o apri nel formato precedente.')
     return
@@ -466,19 +501,16 @@ main.onclick = e => {
   if (!discard()) return
   if (edit || intervention) {
     // Drop all discarded drafts, including any in the other forms.
-    render('',false)
+    render()
     const b = snapshot.archive.batches.find(b=>b.id===current)!
-    if (intervention) {
-      byId('intervention').outerHTML = interventionForm(b.interventions.find(i=>i.id===+intervention))
-      byId('action').querySelector('input')!.focus()
-      return
-    }
-    byId('editor').textContent = 'Correggi misura'
-    byId('reading').outerHTML = readingForm(b,b.measurements.find(r=>r.id===Number(edit)))
-    byId('reading').querySelector('input')!.focus()
+    const editor = byId('correction')
+    editor.innerHTML = intervention ? interventionForm(b.interventions.find(i=>i.id===+intervention))
+      : '<h2>Correggi misura</h2>'+readingForm(b,b.measurements.find(r=>r.id===Number(edit)))
+    editor.querySelector('input')!.focus()
     return
   }
   void run(async()=>{
+    creating = action==='create'
     if (action==='switch') return start(!demo)
     if (action==='erase') {
       if (!confirm('Cancellare tutti i dati di esempio?')) return
@@ -487,6 +519,7 @@ main.onclick = e => {
     }
     if (action==='restore' && pending) {
       if (!confirm('Confermi la sostituzione di tutto l’archivio locale?')) return
+      api.yearFilter = 'all'
       return commit(pending.archive)
     }
     if (action==='toggle') {

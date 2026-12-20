@@ -9,7 +9,7 @@ if (!/^[a-z0-9-]{1,48}$/.test(stem)) throw Error('Nome sorgenti non valido')
 function archive(root, paths) {
   const entries = Object.create(null)
   for (const path of paths.sort()) {
-    if (!/^(?:(?:src|public|assets)\/)?[a-zA-Z0-9][\w.-]*$/.test(path) ||
+    if (!/^(?:(?:src(?:\/(?:ui|fonts|design-system(?:\/components\/brand)?))?|public|assets)\/)?[a-zA-Z0-9][\w.-]*$/.test(path) ||
         Object.hasOwn(entries,path) || !lstatSync(root+path).isFile()) throw Error('File inatteso')
     entries[path] = read(root+path)
   }
@@ -20,9 +20,15 @@ const name = stem+'-'+hash(source)+'.zip'
 await build({base:'./',envDir:false,build:{modulePreload:false}})
 write('dist/'+name,source)
 for (const path of ['LICENSE','NOTICE.txt']) write('dist/'+path,read(path))
-for (const dep of ['fflate','zod']) {
-  write('dist/'+dep+'-LICENSE.txt',read('node_modules/'+dep+'/LICENSE'))
+const { packages } = JSON.parse(read('package-lock.json','utf8'))
+const notices = []
+for (const [dir, pkg] of Object.entries(packages)) {
+  if (!dir || pkg.dev) continue
+  const file = readdirSync(dir).find(f=>/^licen[cs]e(\.txt|\.md)?$/i.test(f))
+  if (!file) throw Error('Licenza mancante per '+dir)
+  notices.push(dir.slice('node_modules/'.length)+' '+pkg.version+' · '+pkg.license+'\n'+read(dir+'/'+file,'utf8').trim())
 }
+write('dist/THIRD-PARTY.txt',notices.join('\n\n')+'\n')
 const html = read('dist/index.html','utf8')
 if (html.split('SOURCE_ARCHIVE').length !== 2) throw Error('Controllare collegamento ai sorgenti')
 write('dist/index.html',html.replace('SOURCE_ARCHIVE',name))

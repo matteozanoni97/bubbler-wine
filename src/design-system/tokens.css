@@ -1,0 +1,229 @@
+/* =====================================================================
+   BUBBLER — Design Tokens
+   Web app di decision support per cantine di vino naturale.
+   Palette definitiva: "Torchio su carta Fondo".
+   Prefisso: --wine-   ·   Light mode default (dark mode in scaffold).
+   Sorgente di verità: questo file → mirror in tokens.json e theme.ts.
+   ===================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------
+     1. PRIMITIVI (palette grezza, non usare direttamente nei componenti
+        a meno che non serva un colore esatto — preferire i semantici)
+     --------------------------------------------------------------- */
+  --wine-paper-50:  #F6F2E9;  /* superfici rialzate, sfumatura carta chiara */
+  --wine-paper-100: #EFE9DD;  /* carta base — sfondo app */
+  --wine-paper-200: #E6DECC;  /* superfici incassate / fasce */
+  --wine-paper-300: #D8CDB6;  /* bordi / divisori caldi */
+
+  --wine-ink-900:   #14110D;  /* inchiostro — testo e tratto logo */
+  --wine-ink-700:   #2A241C;  /* superfici scure (card diagnosi) */
+  --wine-ink-500:   #5A5142;  /* testo secondario */
+  --wine-ink-300:   #8A8275;  /* testo terziario / assi grafici */
+
+  --wine-cherry-100: #F8DAD3; /* tint */
+  --wine-cherry-500: #F0402C; /* POP ciliegia — primario */
+  --wine-cherry-600: #D32D1B; /* ciliegia scura — testo/contrasto */
+
+  --wine-cobalt-100: #DCE7EA; /* tint */
+  --wine-cobalt-400: #4E97A8; /* cobalto chiaro (es. temp. cappello) */
+  --wine-cobalt-500: #1E5A6E; /* cobalto/petrolio — secondario */
+  --wine-cobalt-600: #164656; /* cobalto scuro */
+
+  --wine-ochre-100: #F8EACB;  /* tint */
+  --wine-ochre-500: #E8A317;  /* ocra — accento */
+  --wine-ochre-600: #A6760E;  /* ocra scura — testo */
+
+  --wine-green-100: #D9E7E0;  /* tint */
+  --wine-green-500: #2E7D58;  /* verde mosto — ok */
+  --wine-green-600: #226045;  /* verde scuro — testo */
+
+  --wine-grape-500: #6F4E8E;  /* uva — serie grafico (interventi) */
+  --wine-white:     #FFFFFF;
+
+  /* ---------------------------------------------------------------
+     2. COLORI SEMANTICI (light mode)
+     --------------------------------------------------------------- */
+  --wine-color-bg:              var(--wine-paper-100);
+  --wine-color-surface:         var(--wine-white);
+  --wine-color-surface-raised:  var(--wine-paper-50);
+  --wine-color-surface-sunken:  var(--wine-paper-200);
+  --wine-color-surface-inverse: var(--wine-ink-900);
+
+  --wine-color-border:          var(--wine-paper-300);
+  --wine-color-border-strong:   #C9BFA8;
+
+  --wine-color-text:            var(--wine-ink-900);
+  --wine-color-text-muted:      var(--wine-ink-500);
+  --wine-color-text-subtle:     var(--wine-ink-300);
+  --wine-color-text-inverse:    var(--wine-paper-100);
+
+  --wine-color-primary:          var(--wine-cherry-500);
+  --wine-color-primary-hover:    var(--wine-cherry-600);
+  --wine-color-primary-tint:     var(--wine-cherry-100);
+  --wine-color-on-primary:       var(--wine-white);
+
+  --wine-color-secondary:        var(--wine-cobalt-500);
+  --wine-color-secondary-hover:  var(--wine-cobalt-600);
+  --wine-color-secondary-tint:   var(--wine-cobalt-100);
+  --wine-color-on-secondary:     var(--wine-paper-100);
+
+  --wine-color-accent:           var(--wine-ochre-500);
+  --wine-color-accent-tint:      var(--wine-ochre-100);
+
+  /* ---------------------------------------------------------------
+     3. STATI / FEEDBACK  (diagnosi: ok / verifica / attenzione / allerta)
+        ogni stato: colore pieno · testo (contrasto AA) · sfondo tint
+     --------------------------------------------------------------- */
+  --wine-status-ok:            var(--wine-green-500);
+  --wine-status-ok-text:       var(--wine-green-600);
+  --wine-status-ok-bg:         var(--wine-green-100);
+
+  --wine-status-check:         var(--wine-cobalt-500);
+  --wine-status-check-text:    var(--wine-cobalt-600);
+  --wine-status-check-bg:      var(--wine-cobalt-100);
+
+  --wine-status-warning:       var(--wine-ochre-500);
+  --wine-status-warning-text:  var(--wine-ochre-600);
+  --wine-status-warning-bg:    var(--wine-ochre-100);
+
+  --wine-status-critical:      var(--wine-cherry-500);
+  --wine-status-critical-text: var(--wine-cherry-600);
+  --wine-status-critical-bg:   var(--wine-cherry-100);
+
+  /* alias compatti (naming richiesto) */
+  --wine-alert-ok:       var(--wine-status-ok);
+  --wine-alert-check:    var(--wine-status-check);
+  --wine-alert-warning:  var(--wine-status-warning);
+  --wine-alert-critical: var(--wine-status-critical);
+
+  /* ---------------------------------------------------------------
+     4. GRAFICI (Recharts) — serie distinte + asse/griglia
+     --------------------------------------------------------------- */
+  --wine-chart-babo:        var(--wine-cherry-500);  /* zuccheri °Babo/Brix (metrica eroe) */
+  --wine-chart-temp-mass:   var(--wine-cobalt-500);  /* temperatura massa */
+  --wine-chart-temp-cap:    var(--wine-cobalt-400);  /* temperatura cappello */
+  --wine-chart-interventi:  var(--wine-grape-500);   /* interventi / eventi sul mosto */
+  --wine-chart-alert:       var(--wine-cherry-600);  /* soglie / fasce di allerta */
+
+  --wine-chart-grid:        rgba(20, 17, 13, 0.08);
+  --wine-chart-axis:        var(--wine-ink-300);
+
+  /* scala categorica generica (serie extra non nominate) */
+  --wine-chart-1: #F0402C;
+  --wine-chart-2: #1E5A6E;
+  --wine-chart-3: #4E97A8;
+  --wine-chart-4: #E8A317;
+  --wine-chart-5: #6F4E8E;
+  --wine-chart-6: #2E7D58;
+
+  /* ---------------------------------------------------------------
+     5. TIPOGRAFIA
+     --------------------------------------------------------------- */
+  --wine-font-display: 'Bricolage Grotesque', 'IBM Plex Sans', system-ui, sans-serif;
+  --wine-font-sans:    'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wine-font-mono:    'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --wine-text-xs:   0.75rem;   /* 12 */
+  --wine-text-sm:   0.875rem;  /* 14 */
+  --wine-text-base: 1rem;      /* 16 — base UI */
+  --wine-text-md:   1.125rem;  /* 18 */
+  --wine-text-lg:   1.25rem;   /* 20 */
+  --wine-text-xl:   1.5rem;    /* 24 */
+  --wine-text-2xl:  1.875rem;  /* 30 */
+  --wine-text-3xl:  2.25rem;   /* 36 */
+  --wine-text-4xl:  3rem;      /* 48 */
+
+  --wine-weight-regular:  400;
+  --wine-weight-medium:   500;
+  --wine-weight-semibold: 600;
+  --wine-weight-bold:     700;
+
+  --wine-leading-tight:  1.1;   /* display / numeri grandi */
+  --wine-leading-snug:   1.3;   /* titoli */
+  --wine-leading-normal: 1.55;  /* testo corrente */
+
+  --wine-tracking-tight:  -0.03em;  /* display / wordmark */
+  --wine-tracking-normal: 0;
+  --wine-tracking-wide:   0.08em;   /* etichette mono / eyebrow */
+
+  /* ---------------------------------------------------------------
+     6. SPAZIATURA (base 4px)
+     --------------------------------------------------------------- */
+  --wine-space-1:  0.25rem;  /* 4  */
+  --wine-space-2:  0.5rem;   /* 8  */
+  --wine-space-3:  0.75rem;  /* 12 */
+  --wine-space-4:  1rem;     /* 16 */
+  --wine-space-5:  1.25rem;  /* 20 */
+  --wine-space-6:  1.5rem;   /* 24 */
+  --wine-space-8:  2rem;     /* 32 */
+  --wine-space-10: 2.5rem;   /* 40 */
+  --wine-space-12: 3rem;     /* 48 */
+  --wine-space-16: 4rem;     /* 64 */
+
+  /* ---------------------------------------------------------------
+     7. RAGGI
+     --------------------------------------------------------------- */
+  --wine-radius-sm:   6px;
+  --wine-radius-md:   10px;
+  --wine-radius-lg:   16px;
+  --wine-radius-xl:   22px;
+  --wine-radius-pill: 999px;
+
+  /* ---------------------------------------------------------------
+     8. OMBRE (calde, tinta inchiostro)
+     --------------------------------------------------------------- */
+  --wine-shadow-sm: 0 1px 2px rgba(20, 17, 13, 0.06);
+  --wine-shadow-md: 0 4px 14px rgba(20, 17, 13, 0.08);
+  --wine-shadow-lg: 0 24px 60px rgba(20, 17, 13, 0.14);
+
+  /* ---------------------------------------------------------------
+     9. INTERAZIONE & ACCESSIBILITÀ
+        focus visibile (cobalto), touch target comodo in cantina
+     --------------------------------------------------------------- */
+  --wine-focus-ring:        0 0 0 3px rgba(30, 90, 110, 0.45);
+  --wine-focus-ring-offset: 2px;
+  --wine-touch-target:      44px;   /* hit area minima */
+
+  /* ---------------------------------------------------------------
+     10. MOVIMENTO
+     --------------------------------------------------------------- */
+  --wine-ease:          cubic-bezier(0.2, 0.7, 0.2, 1);
+  --wine-duration-fast: 120ms;
+  --wine-duration:      200ms;
+}
+
+/* =====================================================================
+   DARK MODE — scaffold v2 (non prioritario in v1).
+   Solo i SEMANTICI vengono ribaltati; primitivi e scale restano.
+   Attivare con <html data-theme="dark"> oppure rimuovere il commento
+   sulla media query per seguire le preferenze di sistema.
+   ===================================================================== */
+[data-theme="dark"] {
+  --wine-color-bg:              #1B1813;
+  --wine-color-surface:         #221E18;
+  --wine-color-surface-raised:  #2A241C;
+  --wine-color-surface-sunken:  #16130F;
+  --wine-color-surface-inverse: var(--wine-paper-100);
+
+  --wine-color-border:          #3A332A;
+  --wine-color-border-strong:   #4C4438;
+
+  --wine-color-text:            #F2ECE0;
+  --wine-color-text-muted:      #B6AD9C;
+  --wine-color-text-subtle:     #8A8275;
+  --wine-color-text-inverse:    var(--wine-ink-900);
+
+  --wine-color-primary:         #F4583F;
+  --wine-color-primary-hover:   #F0402C;
+  --wine-color-on-primary:      #14110D;
+
+  --wine-chart-grid:            rgba(242, 236, 224, 0.10);
+  --wine-chart-axis:            #8A8275;
+}
+
+/*
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { ... stessi override di [data-theme="dark"] ... }
+}
+*/

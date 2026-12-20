@@ -7,9 +7,9 @@ Bubbler riunisce misure, temperature, interventi e note di ogni vasca in un diar
 ## Il giro di cantina
 
 1. Apri l’app nel browser con la rete attiva. Attendi **Pronta offline** prima di scollegarti. Per fare pratica puoi scegliere **Apri esempio separato** e poi **Torna al diario**.
-2. In **Nuovo lotto** inserisci un codice, per esempio V01, controlla la vendemmia e scegli lo stile. Indica come è partita la fermentazione se lo sai. Scrivi la lettura iniziale in °Babo e premi **Crea lotto**.
-3. Nel lotto controlla data e ora, inserisci la lettura in °Babo e la temperatura della massa. Indica lo strumento e le condizioni del prelievo. Premi **Salva misura** e verifica la nuova voce nel diario.
-4. Per annotare un intervento, per esempio un rimontaggio, compila la descrizione e scegli **Salva intervento**.
+2. In **Nuovo batch** inserisci un codice, per esempio V01, controlla l’annata e scegli lo stile. Scegli l’avvio della fermentazione o **Non specificato**. Scrivi la lettura iniziale in °Babo e premi **Crea batch**.
+3. Nel lotto controlla data e ora, inserisci la lettura in °Babo e la temperatura della massa. Indica lo strumento e le condizioni del prelievo. Premi **Aggiungi misura** e verifica la nuova voce nel diario.
+4. Per annotare un intervento, per esempio un rimontaggio, scegli il tipo, aggiungi le note e premi **Registra intervento**. Per correggere una voce usa la **Timeline**.
 
 ## Come leggere la curva
 
@@ -19,16 +19,16 @@ Le osservazioni aiutano a scegliere la prossima verifica. Non stabiliscono con c
 
 ## Esportare i dati
 
-Salva le modifiche, apri il lotto e scegli **Esporta lotto**.
+Salva le modifiche, apri il lotto e scegli **Export**.
 
-- **Scarica CSV** per consultare le misure in ordine cronologico. Se il programma chiede come importare il file, scegli UTF-8, virgola come separatore e punto decimale. Alcuni testi iniziano con un apostrofo per evitare che siano letti come formule.
-- **Scarica XLSX** per aprire in Excel tre fogli con misure, interventi e dati del lotto. Le date mantengono il fuso orario originale.
+- **CSV** per consultare le misure in ordine cronologico. Se il programma chiede come importare il file, scegli UTF-8, virgola come separatore e punto decimale. Alcuni testi iniziano con un apostrofo per evitare che siano letti come formule.
+- **Excel** per aprire in Excel tre fogli con misure, interventi e dati del lotto. Le date mantengono il fuso orario originale.
 
-Prima di condividere i file controlla i nomi, i riferimenti alla cantina e le note. Per poter ripristinare tutti i lotti e lo storico, torna a **Tutti i lotti**, scegli **Esporta archivio JSON** e conserva una copia fuori dal dispositivo.
+Prima di condividere i file controlla i nomi, i riferimenti alla cantina e le note. Per poter ripristinare tutti i lotti e lo storico, torna a **Archivio e copie**, scegli **Esporta archivio JSON** e conserva una copia fuori dal dispositivo.
 
 ## Cambiare telefono o browser
 
-Apri il diario sul nuovo dispositivo, scegli **Ripristina da una copia** e seleziona il JSON. Controlla i conteggi prima di confermare. Il ripristino sostituisce tutto il diario di destinazione. Se contiene già dei lotti, salva prima una copia separata.
+Apri **Archivio e copie** sul nuovo dispositivo, scegli **Ripristina da una copia** e seleziona il JSON. Controlla i conteggi prima di confermare. Il ripristino sostituisce tutto il diario di destinazione. Se contiene già dei lotti, salva prima una copia separata.
 
 Il diario resta nel profilo del browser per quel sito. Chi usa lo stesso profilo può leggerlo. Cancellare i dati del sito o chiudere una sessione privata può farlo sparire. La cache offline non protegge i lotti. L’app non sincronizza né cifra i dati.
 

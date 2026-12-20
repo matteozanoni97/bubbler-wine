@@ -54,7 +54,7 @@ const observation = z.strictObject({
   })), data_missing: z.array(text),
 })
 export type Observation = z.infer<typeof observation>
-const batch = z.strictObject({
+export const batchSchema = z.strictObject({
   id, closed: z.boolean(), created_at: date, updated_at: date,
   winery_name: text, wine_name: text, vintage: z.number().int().min(1900).max(2100),
   lot_code: text.max(120).refine(s => s.trim().length > 0), tank_code: text,
@@ -86,7 +86,7 @@ const batch = z.strictObject({
 export const schema = z.strictObject({
   format: z.literal('bubbler-wine'), version: z.literal(1),
   preferences: z.strictObject({ showClosed: z.boolean() }),
-  batches: z.array(batch),
+  batches: z.array(batchSchema),
 }).refine(a => new Set(a.batches.map(b => b.id)).size === a.batches.length, 'Lotti duplicati')
 
 export type Archive = z.infer<typeof schema>
@@ -125,7 +125,7 @@ const oldSnapshot = z.strictObject({
     ({...fields,messages:messages_json,data_used:data_used_json,data_missing:data_missing_json}))
 
 const audit = {created_by:text,updated_by:text,created_at:oldDate,updated_at:oldDate}
-const {closed,measurements,interventions,diagnoses,...oldFields} = batch.shape
+const {closed,measurements,interventions,diagnoses,...oldFields} = batchSchema.shape
 const oldExport = z.strictObject({
   batch:z.strictObject({...oldFields,...audit,owner_id:id})
     .transform(({owner_id,created_by,updated_by,...fields}) => fields),

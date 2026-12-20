@@ -1,0 +1,191 @@
+{
+  "updatedAt": "19 luglio 2026",
+  "sections": [
+    {
+      "id": "peer-reviewed",
+      "title": "Articoli scientifici peer-reviewed",
+      "description": "Review e studi sperimentali su sensori, cinetica, qualità della misura, microbiologia e fattori di processo.",
+      "entries": [
+        {
+          "sourceId": "boulton-nelson-knoesen-sensors-wine-fermentation",
+          "citation": "Boulton, R., Nelson, J. e Knoesen, A. (2025). A Review of Sensors for the Monitoring, Modeling, and Control of Commercial Wine Fermentations. Fermentation, 11(6), 329.",
+          "url": "https://doi.org/10.3390/fermentation11060329",
+          "relevance": "Serie temporali, rappresentatività dei campioni, sensori e controllo di processo in condizioni commerciali."
+        },
+        {
+          "sourceId": "nelson-boulton-models-wine-fermentation",
+          "citation": "Nelson, J. e Boulton, R. (2024). Models for Wine Fermentation and Their Suitability for Commercial Applications. Fermentation, 10(6), 269.",
+          "url": "https://doi.org/10.3390/fermentation10060269",
+          "relevance": "Interpretazione delle curve fermentative e limiti dei modelli puramente descrittivi."
+        },
+        {
+          "sourceId": "cramer-2002-kinetic-model-nitrogen-limited-wine-fermentations",
+          "citation": "Cramer, A. C., Vlassides, S. e Block, D. E. (2002). Kinetic model for nitrogen-limited wine fermentations. Biotechnology and Bioengineering.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11745173/",
+          "relevance": "Relazione tra azoto, popolazione vitale e cinetica di consumo degli zuccheri."
+        },
+        {
+          "sourceId": "son-2009-refractometer-hydrometer-wine",
+          "citation": "Son, H. S., Hong, Y. S., Park, W. M., Yu, M. A. e Lee, C. H. (2009). A Novel Approach for Estimating Sugar and Alcohol Concentrations in Wines Using Refractometer and Hydrometer. Journal of Food Science.",
+          "url": "https://doi.org/10.1111/j.1750-3841.2008.01036.x",
+          "relevance": "Interferenza dell'alcol sulle letture apparenti durante la fermentazione."
+        },
+        {
+          "sourceId": "sutton-2025-oxygen-mass-transfer-wine",
+          "citation": "Sutton, S., Shoba, S., Pott, R. W. M. e Du Toit, W. (2025). A review on understanding oxygen mass transfer in wine: influences, measurement methods, and implications. OENO One, 59(3).",
+          "url": "https://doi.org/10.20870/oeno-one.2025.59.3.9320",
+          "relevance": "Trasferimento reale dell'ossigeno e dipendenza da composizione, CO₂, impianto e condizioni operative."
+        },
+        {
+          "sourceId": "tarko-2020-oxygen-vinification",
+          "citation": "Tarko, T. et al. (2020). The Impact of Oxygen at Various Stages of Vinification on the Chemical Composition and the Antioxidant and Sensory Properties of White and Red Wines.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32309422/",
+          "relevance": "Effetti dell'ossigeno dipendenti dalla fase di vinificazione e dal contesto del vino."
+        },
+        {
+          "sourceId": "granchi-buscioni-saccharomyces-winery-strains",
+          "citation": "Granchi, L., Ganucci, D., Buscioni, G., Mangani, S. e Guerrini, S. (2019). The Biodiversity of Saccharomyces cerevisiae in Spontaneous Wine Fermentation: The Occurrence and Persistence of Winery-Strains. Fermentation, 5(4), 86.",
+          "url": "https://doi.org/10.3390/fermentation5040086",
+          "relevance": "Biodiversità delle fermentazioni spontanee, ceppi ricorrenti e memoria microbiologica della cantina. Fonte di contesto, non collegata direttamente a una regola corrente.",
+          "ruleUse": "context"
+        },
+        {
+          "sourceId": "guerrini-buscioni-indigenous-saccharomyces-fresh-starter",
+          "citation": "Guerrini, S., Barbato, D., Guerrini, L., Mari, E., Buscioni, G., Mangani, S., Romboli, Y., Galli, V., Parenti, A. e Granchi, L. (2021). Selection of Indigenous Saccharomyces cerevisiae Strains and Exploitation of a Pilot-Plant to Produce Fresh Yeast Starter Cultures in a Winery. Fermentation, 7(3), 99.",
+          "url": "https://doi.org/10.3390/fermentation7030099",
+          "relevance": "Selezione di ceppi indigeni e produzione di starter freschi per la fermentazione primaria. Fonte di contesto, non collegata direttamente a una regola corrente.",
+          "ruleUse": "context"
+        },
+        {
+          "sourceId": "guerrini-buscioni-amphora-trebbiano-toscano",
+          "citation": "Guerrini, S., Barbato, D., Mangani, S., Ganucci, D., Buscioni, G., Galli, V., Triossi, A. e Granchi, L. (2023). Management of in-Amphora Trebbiano Toscano Wine Production: Selection of Indigenous Saccharomyces cerevisiae Strains and Influence on the Phenolic and Sensory Profile. Foods, 12(12), 2372.",
+          "url": "https://doi.org/10.3390/foods12122372",
+          "relevance": "Contenitore, dominanza incompleta dello starter e rischio microbiologico durante l'affinamento."
+        },
+        {
+          "sourceId": "guerrini-buscioni-airmixing-no-added-sulphites",
+          "citation": "Guerrini, S., Barbato, D., Mangani, S., Mari, E., Buscioni, G., Ganucci, D., Galli, V. e Granchi, L. (2023). Utilization of the AIRMIXING M.I. System in Producing Red Wine without Added Sulphites. Fermentation, 9(9), 812.",
+          "url": "https://doi.org/10.3390/fermentation9090812",
+          "relevance": "Gradienti termici del cappello, gestione dell'ossigeno e controllo microbiologico post-fermentativo."
+        }
+      ]
+    },
+    {
+      "id": "oiv",
+      "title": "Metodi e documenti OIV",
+      "description": "Metodi ufficiali e codici di buone pratiche usati per definire perimetro analitico, qualità del dato e rischi microbiologici.",
+      "entries": [
+        {
+          "sourceId": "oiv-compendium-methods-wine-must-analysis",
+          "citation": "Organisation Internationale de la Vigne et du Vin (2025). Compendium of International Methods of Wine and Must Analysis.",
+          "url": "https://www.oiv.int/standards/compendium-of-international-methods-of-wine-and-must-analysis",
+          "relevance": "Quadro ufficiale per distinguere dati operativi e misure analitiche standardizzate."
+        },
+        {
+          "sourceId": "oiv-density-specific-gravity-20c",
+          "citation": "Organisation Internationale de la Vigne et du Vin (s.d.). OIV-MA-AS2-01: Density and specific gravity at 20 °C.",
+          "url": "https://www.oiv.int/standards/compendium-of-international-methods-of-wine-and-must-analysis/annex-a-methods-of-analysis-of-wines-and-musts/section-2-physical-analysis/density-and-specific-gravity-at-20%C2%B0c-%28type-i-and-iv%29",
+          "relevance": "Definizioni e condizioni di misura per densità e gravità specifica a 20 °C."
+        },
+        {
+          "sourceId": "oiv-measurement-uncertainty",
+          "citation": "Organisation Internationale de la Vigne et du Vin (s.d.). OIV-MA-AS1-14: Recommendations on measurement uncertainty.",
+          "url": "https://www.oiv.int/standards/compendium-of-international-methods-of-wine-and-must-analysis/annex-e/annex-e-laboratory-quality-assurance/recommendations-on-measurement-uncertainty",
+          "relevance": "Incertezza associata ai risultati analitici e interpretazione prudente delle misure."
+        },
+        {
+          "sourceId": "oiv-refractometry-sugar-musts",
+          "citation": "Organisation Internationale de la Vigne et du Vin (s.d.). OIV-MA-AS2-02: Evaluation by refractometry of the sugar concentration in grape musts, concentrated grape musts and rectified concentrated grape musts.",
+          "url": "https://www.oiv.int/standards/compendium-of-international-methods-of-wine-and-must-analysis/annex-a-methods-of-analysis-of-wines-and-musts/section-2-physical-analysis/evaluation-by-refractometry-of-the-sugar-concentration-in-grape-musts%2C-concentrated-grape-musts-and-r",
+          "relevance": "Perimetro e condizioni del metodo rifrattometrico applicato ai mosti."
+        },
+        {
+          "sourceId": "oiv-brettanomyces-good-practices",
+          "citation": "Organisation Internationale de la Vigne et du Vin (2014). Resolution OIV-OENO 462-2014: Code of good vitivinicultural practices in order to avoid or limit contamination by Brettanomyces.",
+          "url": "https://www.oiv.int/node/3239",
+          "relevance": "Fattori di rischio Brettanomyces lungo fermentazione, affinamento e gestione di cantina."
+        }
+      ]
+    },
+    {
+      "id": "awri",
+      "title": "Risorse tecniche AWRI",
+      "description": "Fact sheet e report dell'Australian Wine Research Institute per controllo qualità, fermentazioni lente, nutrizione e gestione microbiologica.",
+      "entries": [
+        {
+          "sourceId": "awri-quality-of-data",
+          "citation": "Australian Wine Research Institute (s.d.). Quality of data.",
+          "url": "https://www.awri.com.au/industry_support/winemaking_resources/laboratory_establishment/quality/",
+          "relevance": "Controllo qualità, repliche e adeguatezza del dato rispetto alla decisione."
+        },
+        {
+          "sourceId": "awri-slow-sluggish-stuck-fermentations",
+          "citation": "Australian Wine Research Institute (2013). Timely reminder about slow, sluggish and stuck fermentations.",
+          "url": "https://www.awri.com.au/information_services/ebulletin/2013/03/27/stuck-fermentations/",
+          "relevance": "Riconoscimento precoce e verifica integrata dei fattori associati a fermentazioni lente o arrestate."
+        },
+        {
+          "sourceId": "awri-yan-yeast-assimilable-nitrogen",
+          "citation": "Australian Wine Research Institute (2011). Yeast Assimilable Nitrogen (YAN).",
+          "url": "https://www.awri.com.au/industry_support/winemaking_resources/wine_fermentation/yan/",
+          "relevance": "YAN come dato contestuale rispetto a ceppo, zuccheri, temperatura, aerazione e stile."
+        },
+        {
+          "sourceId": "awri-oxygen-management-winemaking",
+          "citation": "Smith, P. e Australian Wine Research Institute (2017). Influencing wine style through management of oxygen during winemaking. Final Report AWRI 3.3.2.",
+          "url": "https://www.wineaustralia.com/getmedia/34d2b7bc-e51e-4fed-a7e0-e0d9332066d7/Final-Report-3-3-2",
+          "relevance": "Effetti e limiti della gestione dell'ossigeno in fasi e condizioni diverse."
+        },
+        {
+          "sourceId": "awri-controlling-brettanomyces",
+          "citation": "Australian Wine Research Institute (s.d.). Controlling Brettanomyces during winemaking.",
+          "url": "https://www.awri.com.au/wp-content/uploads/2014/05/Brett-fact-sheet.pdf",
+          "relevance": "Rischio Brettanomyces letto con residuo zuccherino, pH, SO₂, igiene e storico di cantina."
+        },
+        {
+          "sourceId": "awri-lab-spoilage",
+          "citation": "Australian Wine Research Institute (2020). Avoiding spoilage caused by lactic acid bacteria.",
+          "url": "https://www.awri.com.au/files/attachment/avoiding-spoilage-from-lab/",
+          "relevance": "Rischio di alterazioni da batteri lattici e dati necessari per contestualizzarlo."
+        }
+      ]
+    },
+    {
+      "id": "universities",
+      "title": "Guide universitarie",
+      "description": "Materiali di UC Davis e Oregon State University per tecnica di misura, gestione fermentativa e lettura diagnostica prudente.",
+      "entries": [
+        {
+          "sourceId": "uc-davis-brix-temperature-correction",
+          "citation": "Hakim, S., UC Davis Wine Server (2018). Brix Temperature Correction.",
+          "url": "https://wineserver.ucdavis.edu/industry-info/enology/methods-and-techniques/winery-lab-techniques/brix-temperature-correction",
+          "relevance": "Comparabilità delle letture Brix rispetto alla temperatura del campione."
+        },
+        {
+          "sourceId": "uc-davis-diagnostic-key-sluggish-fermentation",
+          "citation": "UC Davis Viticulture and Enology (s.d.). Diagnostic Key — Sluggish Start: Staying Sluggish.",
+          "url": "https://wine.ucdavis.edu/industry-info/enology/fermentation-management-guides/key-diagnosing-problem-fermentations/diagnostic-key-sluggish-start-staying-sluggish",
+          "relevance": "Distinzione tra rallentamento temporaneo e condizioni inibitorie da approfondire."
+        },
+        {
+          "sourceId": "uc-davis-fermentation-management-practices",
+          "citation": "UC Davis Viticulture and Enology (s.d.). Fermentation Management Practices.",
+          "url": "https://wine.ucdavis.edu/industry-info/enology/fermentation-management-guides/wine-fermentation/fermentation-management-practices",
+          "relevance": "Lettura integrata di temperatura, pH, nutrienti, ossigeno e popolazioni microbiche."
+        },
+        {
+          "sourceId": "uc-davis-problem-fermentations",
+          "citation": "UC Davis Viticulture and Enology (s.d.). Problem Fermentations.",
+          "url": "https://wineserver.ucdavis.edu/industry-info/enology/fermentation-management-guides/wine-fermentation/problem-fermentations",
+          "relevance": "Profilo atteso, vitalità e necessità di comprendere la causa prima di valutare un riavvio."
+        },
+        {
+          "sourceId": "osu-yeast-nutrients-stuck-fermentations",
+          "citation": "Oregon State University Extension (s.d.). Yeast nutrients and \"stuck fermentations\".",
+          "url": "https://extension.oregonstate.edu/catalog/em-9619-yeast-nutrients-stuck-fermentations",
+          "relevance": "Nutrizione come prevenzione e complessità del riavvio di una fermentazione arrestata."
+        }
+      ]
+    }
+  ]
+}
