@@ -1,4 +1,10 @@
-# Anteprima per prove con dati sintetici
+# Note di versione
+
+## 0.1.0 · 20 dicembre 2026
+
+Prima versione stabile. Il diario, i grafici e le copie JSON funzionano come nella seconda anteprima. Le regole di lettura e il formato dei dati restano invariati. Chi ha già installato Bubbler può aggiornare sullo stesso dispositivo senza reinstallare.
+
+Prima di aggiornare, salva le modifiche e conserva una copia JSON da **Archivio e copie**. Alla comparsa dell’avviso scegli **Aggiorna ora** e controlla i lotti. Per cambiare dispositivo usa il JSON. Il ripristino sostituisce il diario di destinazione.
 
 ## 0.1.0-preview.2
 

@@ -2,7 +2,7 @@
 
 **Il tuo alleato per il monitoraggio della fermentazione.**
 
-Bubbler riunisce misure, temperature, interventi e note di ogni vasca in un diario sul dispositivo. Puoi usarlo senza account. In questa anteprima usa solo dati inventati.
+Bubbler riunisce misure, temperature, interventi e note di ogni vasca in un diario sul dispositivo. Puoi usarlo senza account. Dopo la prima apertura puoi lavorare anche offline. Salva regolarmente una copia JSON fuori dal dispositivo.
 
 ## Il giro di cantina
 
